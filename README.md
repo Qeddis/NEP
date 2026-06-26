@@ -1,104 +1,74 @@
-# NEP - Personal AI Assistant
+# NEP - Telegram AI Assistant
 
-A Jarvis-inspired AI assistant powered by Google Gemini, with voice support and Telegram bot.
+A Jarvis-inspired personal AI assistant for Telegram, powered by Google Gemini.
 
 ## Quick Start
 
 ```bash
-# Install dependencies
 pip install -r requirements.txt
+cp .env.example .env
+# Add your keys to .env
+python bot.py
+```
 
-# Set your API key (free from https://aistudio.google.com/apikey)
-export GEMINI_API_KEY='your-key-here'
+## Setup
 
-# Run NEP (text mode)
-python main.py
+### 1. Gemini API Key (free)
+- Go to https://aistudio.google.com/apikey
+- Create an API key
+- Add to `.env`
 
-# Run NEP (voice mode)
-python main.py --voice
+### 2. Telegram Bot Token
+1. Open Telegram, search `@BotFather`
+2. Send `/newbot`
+3. Choose a name (e.g. "NEP Assistant")
+4. Choose a username (e.g. `nep_ai_bot`)
+5. Copy the token → add to `.env`
 
-# Run NEP Telegram Bot
-export TELEGRAM_TOKEN='your-bot-token'
+### 3. Run
+```bash
 python bot.py
 ```
 
 ## Features
 
-### Text Chat (CLI)
-Chat naturally with NEP powered by Google Gemini AI (free tier).
+- 💬 Chat with Gemini AI from Telegram
+- 🎤 Send voice messages — NEP transcribes and responds
+- 🔊 Voice replies (`/voice` to toggle)
+- 🧠 Per-user conversation memory
+- 🌐 Auto-detects Persian/English for voice
 
-### Voice Mode (CLI)
-- **Speech-to-Text**: Speak and NEP understands (Google Speech Recognition)
-- **Text-to-Speech**: NEP speaks back (Microsoft Edge TTS - free, high quality)
-- Supports English and Persian voices
-- Toggle with `/voice` command or `--voice` flag
-
-### Telegram Bot
-- Chat with NEP from Telegram
-- Send voice messages — NEP transcribes and responds
-- Get voice replies (toggle with `/voice`)
-- Per-user conversation memory
-- Commands: `/start`, `/help`, `/clear`, `/voice`, `/search`
-
-### System Commands (CLI)
+## Commands
 
 | Command | Description |
 |---------|-------------|
-| `/search <query>` | Search the web |
-| `/open <url>` | Open a website |
-| `/shell <cmd>` | Run a shell command |
-| `/app <name>` | Open an application |
-| `/voice` | Toggle voice mode |
-| `/clear` | Clear conversation history |
-| `/help` | Show available commands |
-| `exit` / `quit` | Exit NEP |
+| `/start` | Start the bot |
+| `/help` | Show help |
+| `/clear` | Clear conversation memory |
+| `/voice` | Toggle voice responses on/off |
+| `/search <query>` | Get a search link |
 
-## Configuration
+## Server Requirements
 
-Copy `.env.example` to `.env` and add your keys:
+- Python 3.10+
+- `ffmpeg` (for voice message transcription)
 
+Install ffmpeg:
 ```bash
-cp .env.example .env
-# Edit .env and add your GEMINI_API_KEY and TELEGRAM_TOKEN
+# Ubuntu/Debian
+sudo apt install ffmpeg
+
+# macOS
+brew install ffmpeg
 ```
 
-### Getting a Telegram Bot Token
+## Deploy
 
-1. Open Telegram and search for `@BotFather`
-2. Send `/newbot`
-3. Choose a name (e.g. "NEP Assistant")
-4. Choose a username (e.g. "nep_ai_bot")
-5. Copy the token and add to `.env`
-
-### Voice Dependencies
-
-For full voice support on your system:
-
-**macOS:**
+NEP runs as a long-running process. On a server:
 ```bash
-brew install portaudio
-pip install pyaudio
+# Using screen
+screen -S nep
+python bot.py
+
+# Or with systemd, Docker, etc.
 ```
-
-**Ubuntu/Debian:**
-```bash
-sudo apt-get install portaudio19-dev python3-pyaudio ffmpeg
-pip install pyaudio
-```
-
-**Windows:**
-```bash
-pip install pyaudio
-```
-
-> Note: Text-to-Speech (edge-tts) works everywhere without extra setup.
-> Speech-to-Text requires PyAudio + a microphone.
-> For Telegram voice messages, `ffmpeg` is needed on the server.
-
-## Roadmap
-
-- [x] Phase 1: CLI chat with Gemini AI
-- [x] Phase 2: Voice input/output
-- [x] Phase 3: Telegram bot
-- [ ] Phase 4: Web UI
-- [ ] Phase 5: Desktop app

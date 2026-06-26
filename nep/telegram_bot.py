@@ -1,6 +1,5 @@
 """NEP Telegram Bot - Chat with NEP through Telegram."""
 
-import asyncio
 import logging
 import os
 import tempfile
@@ -15,13 +14,12 @@ from telegram.ext import (
     filters,
 )
 
-from .config import GEMINI_API_KEY, MODEL_NAME, NEP_SYSTEM_PROMPT, DATA_DIR
+from .config import GEMINI_API_KEY, MODEL_NAME, NEP_SYSTEM_PROMPT, DATA_DIR, TELEGRAM_TOKEN
 from .commands import get_time, search_web
 
 logger = logging.getLogger(__name__)
 
-# Telegram bot token
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "")
+
 
 # Per-user memory storage
 TELEGRAM_DATA_DIR = DATA_DIR / "telegram"
