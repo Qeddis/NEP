@@ -1,47 +1,74 @@
-# NEP - Personal AI Assistant
+# NEP - Telegram AI Assistant
 
-A Jarvis-inspired AI assistant powered by Google Gemini.
+A Jarvis-inspired personal AI assistant for Telegram, powered by Google Gemini.
 
 ## Quick Start
 
 ```bash
-# Install dependencies
 pip install -r requirements.txt
-
-# Set your API key (free from https://aistudio.google.com/apikey)
-export GEMINI_API_KEY='your-key-here'
-
-# Run NEP
-python main.py
+cp .env.example .env
+# Add your keys to .env
+python bot.py
 ```
+
+## Setup
+
+### 1. Gemini API Key (free)
+- Go to https://aistudio.google.com/apikey
+- Create an API key
+- Add to `.env`
+
+### 2. Telegram Bot Token
+1. Open Telegram, search `@BotFather`
+2. Send `/newbot`
+3. Choose a name (e.g. "NEP Assistant")
+4. Choose a username (e.g. `nep_ai_bot`)
+5. Copy the token → add to `.env`
+
+### 3. Run
+```bash
+python bot.py
+```
+
+## Features
+
+- 💬 Chat with Gemini AI from Telegram
+- 🎤 Send voice messages — NEP transcribes and responds
+- 🔊 Voice replies (`/voice` to toggle)
+- 🧠 Per-user conversation memory
+- 🌐 Auto-detects Persian/English for voice
 
 ## Commands
 
 | Command | Description |
 |---------|-------------|
-| `/search <query>` | Search the web |
-| `/open <url>` | Open a website |
-| `/shell <cmd>` | Run a shell command |
-| `/app <name>` | Open an application |
-| `/clear` | Clear conversation history |
-| `/help` | Show available commands |
-| `exit` / `quit` | Exit NEP |
+| `/start` | Start the bot |
+| `/help` | Show help |
+| `/clear` | Clear conversation memory |
+| `/voice` | Toggle voice responses on/off |
+| `/search <query>` | Get a search link |
 
-Or just type naturally to chat!
+## Server Requirements
 
-## Configuration
+- Python 3.10+
+- `ffmpeg` (for voice message transcription)
 
-Copy `.env.example` to `.env` and add your API key:
-
+Install ffmpeg:
 ```bash
-cp .env.example .env
-# Edit .env and add your GEMINI_API_KEY
+# Ubuntu/Debian
+sudo apt install ffmpeg
+
+# macOS
+brew install ffmpeg
 ```
 
-## Roadmap
+## Deploy
 
-- [x] Phase 1: CLI chat with Gemini AI
-- [ ] Phase 2: Voice input/output
-- [ ] Phase 3: Web UI
-- [ ] Phase 4: Telegram bot
-- [ ] Phase 5: Desktop app
+NEP runs as a long-running process. On a server:
+```bash
+# Using screen
+screen -S nep
+python bot.py
+
+# Or with systemd, Docker, etc.
+```
