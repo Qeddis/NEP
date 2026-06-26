@@ -100,9 +100,11 @@ class NEP:
             "  /open <url>      - Open a website",
             "  /shell <cmd>     - Run a shell command",
             "  /app <name>      - Open an application",
+            "  /voice           - Toggle voice mode on/off",
             "  /clear           - Clear conversation history",
             "  /help            - Show this help",
             "",
             "Or just chat with me naturally!",
+            "Run with --voice flag for voice input/output.",
         ]
         return "\n".join(lines)

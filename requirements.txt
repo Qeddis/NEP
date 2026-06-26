@@ -1,3 +1,7 @@
 google-genai>=1.0.0
 rich>=13.0.0
 python-dotenv>=1.0.0
+edge-tts>=6.1.0
+SpeechRecognition>=3.10.0
+PyAudio>=0.2.14
+pydub>=0.25.1
